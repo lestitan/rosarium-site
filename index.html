@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rosarium · A Catholic Rosary that behaves like the one in your hand</title>
+    <meta
+      name="description"
+      content="Rosarium is a tactile Catholic Rosary for iPhone and Android: real beads on a cord or chain, pulled one at a time with the thumb, lit by one lamp. Core Rosary free forever, no ads, no accounts."
+    />
+    <meta name="theme-color" content="#050403" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-DctJRJvQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DsqOpCOB.css">
+  </head>
+  <body>
+    <main class="layout">
+      <!-- Left Editorial Column -->
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">Rosarium <span class="eyebrow__latin">· Corona Beatae Mariae</span></p>
+        <h1 id="title" class="intro__title">A Rosary that behaves like the one in your hand.</h1>
+        <p class="intro__lead">
+          Fifty-nine beads, a crucifix, and a centerpiece medal — pulled across the gap one at a time with your thumb. The strand hanging beside you runs the app’s own shaders, physics, and acoustics. Pull one down.
+        </p>
+
+        <ul class="facts" aria-label="Core principles">
+          <li>Core Rosary free forever</li>
+          <li>Zero ads</li>
+          <li>No account needed</li>
+          <li>Offline &amp; private</li>
+        </ul>
+
+        <div class="rules">
+          <div class="rule">
+            <h2>One bead to a pull</h2>
+            <p>Swipe down to draw one bead across the gap. It counts only when it lands. Release early and it slides back silently.</p>
+          </div>
+          <div class="rule">
+            <h2>Slowly back up to undo</h2>
+            <p>Push the last bead slowly upward to take a count back. A quick upward flick never undoes your prayer.</p>
+          </div>
+          <div class="rule">
+            <h2>Eyes-closed devotion</h2>
+            <p>Crucifix, Our Father spacers, 10th Hail Marys, and the centerpiece medal each carry a distinct sound and haptic cadence.</p>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" class="btn btn--primary" id="open-plus-btn">Explore Rosarium Plus</button>
+          <button type="button" class="btn btn--ghost" id="open-strands-hero-btn">Try Artisan Strands</button>
+        </div>
+
+        <nav class="legal-links" aria-label="Legal and support" style="margin-top: 22px; font-size: 13px; opacity: 0.62; display: flex; gap: 16px;">
+          <a href="/privacy.html" style="color: inherit; text-decoration: none;">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <a href="/support.html" style="color: inherit; text-decoration: none;">Support &amp; Apple Watch</a>
+        </nav>
+      </section>
+
+      <!-- Right Interactive Live Rosary Stage -->
+      <section class="stage-shell" aria-label="Interactive Rosary Strand">
+        <div class="stage" id="stage">
+          <canvas class="stage__canvas" id="rosary-canvas" aria-hidden="true"></canvas>
+
+          <header class="stage__top">
+            <button type="button" class="chip" id="strand-btn" aria-haspopup="dialog">
+              <span id="strand-label">Bethlehem Olive Wood</span>
+            </button>
+            <button type="button" class="chip chip--subtle" id="mystery-btn" aria-haspopup="dialog">
+              <span id="mystery-label">Today’s Mysteries</span>
+            </button>
+          </header>
+
+          <footer class="stage__bottom">
+            <div class="whisper" id="whisper" aria-live="polite">
+              <p class="whisper__eyebrow" id="whisper-eyebrow"></p>
+              <h2 class="whisper__title" id="whisper-title"></h2>
+              <p class="whisper__note" id="whisper-note"></p>
+              <p class="whisper__body" id="whisper-body"></p>
+              <div class="whisper__pips" id="whisper-pips" aria-hidden="true"></div>
+              <p class="whisper__progress" id="whisper-progress"></p>
+            </div>
+
+            <div class="controls" role="toolbar" aria-label="Rosary controls">
+              <button type="button" class="ctrl" id="mode-btn">Mystery</button>
+              <button type="button" class="ctrl" id="lang-btn">EN</button>
+              <button type="button" class="ctrl" id="sound-btn" aria-pressed="true">Sound On</button>
+              <button type="button" class="ctrl" id="pull-a11y-btn" title="Shortcut: Space or Down Arrow">Pull</button>
+              <button type="button" class="ctrl" id="undo-a11y-btn" title="Shortcut: Up Arrow">Undo</button>
+              <button type="button" class="ctrl" id="reset-btn">Reset</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Native Modal Dialog: Artisan Strands -->
+    <dialog id="strand-dialog" class="modal" closedby="any" aria-labelledby="strand-dialog-title">
+      <div class="modal__header">
+        <h2 id="strand-dialog-title">Artisan Rosary Strands</h2>
+        <button type="button" class="modal__close" data-close>Done</button>
+      </div>
+      <p class="modal__sub">
+        Every bead is shaded analytically in real time with its own cord or linked metallic chain, acoustics, and feel. Try any strand live right here.
+      </p>
+      <ul class="modal__list" id="strand-list"></ul>
+    </dialog>
+
+    <!-- Native Modal Dialog: Devotion, Mysteries & Language -->
+    <dialog id="mystery-dialog" class="modal" closedby="any" aria-labelledby="mystery-dialog-title">
+      <div class="modal__header">
+        <h2 id="mystery-dialog-title">Devotion &amp; Mysteries</h2>
+        <button type="button" class="modal__close" data-close>Done</button>
+      </div>
+      <div class="modal__section">
+        <h3 class="modal__label">Chaplet</h3>
+        <div class="modal__grid" id="chaplet-options"></div>
+      </div>
+      <div class="modal__section" id="mystery-section">
+        <h3 class="modal__label">Mysteries</h3>
+        <div class="modal__grid" id="mystery-options"></div>
+      </div>
+    </dialog>
+
+    <!-- Native Modal Dialog: Reverent Freemium Plus Showcase -->
+    <dialog id="plus-dialog" class="modal" closedby="any" aria-labelledby="plus-dialog-title">
+      <div class="modal__header">
+        <h2 id="plus-dialog-title">Rosarium Plus</h2>
+        <button type="button" class="modal__close" data-close>Close</button>
+      </div>
+      <p class="modal__sub">
+        The 5-decade Holy Rosary is free forever — with no ads, no accounts, and nothing leaving your phone. Rosarium Plus sustains independent craft and unlocks every artisan strand, chaplet, and private 54-day Novena journal.
+      </p>
+      <div class="pricing-grid">
+        <article class="plan plan--featured">
+          <span class="plan__badge">Best Value</span>
+          <h3>Annual</h3>
+          <p class="plan__price">$19.99 <span>/ year</span></p>
+          <p class="plan__meta">7-day free trial · ~$1.67/month</p>
+        </article>
+        <article class="plan">
+          <span class="plan__badge">Own Forever</span>
+          <h3>Lifetime</h3>
+          <p class="plan__price">$44.99 <span>once</span></p>
+          <p class="plan__meta">No subscription · All future strands</p>
+        </article>
+        <article class="plan">
+          <h3>Monthly</h3>
+          <p class="plan__price">$2.99 <span>/ month</span></p>
+          <p class="plan__meta">Cancel anytime</p>
+        </article>
+      </div>
+      <p class="modal__footnote">
+        Optional $4.99 “Light a Candle” tip jar &amp; Gift-a-Rosary codes available on iOS and Android.
+      </p>
+    </dialog>
+  </body>
+</html>
